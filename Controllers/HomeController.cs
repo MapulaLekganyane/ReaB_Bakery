@@ -39,31 +39,14 @@ namespace ReaB_Bakery.Controllers
         // ===========================
         public IActionResult Index()
         {
-            try
-            {
-                var products = _context.Products
-                    .Where(p => p.IsAvailable)
-                    .ToList();
-
-                return View(products);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error loading products on Home page");
-
-                // fallback so the site NEVER crashes
-                return View(new List<Product>());
-            }
+            return View();
         }
 
-        public async Task<IActionResult> Menu(string category = null)
+        public async Task<IActionResult> Menu(string? category = null)
         {
-            var products = _context.Products.Where(p => p.IsAvailable);
+            var productsQuery = _context.Products
+                .Where(p => p.IsAvailable);
 
-            if (!string.IsNullOrEmpty(category))
-                products = products.Where(p => p.Category == category);
-
-            ViewBag.Category = category;
             ViewBag.Categories = await _context.Products
                 .Where(p => p.IsAvailable)
                 .Select(p => p.Category)
@@ -71,13 +54,19 @@ namespace ReaB_Bakery.Controllers
                 .OrderBy(c => c)
                 .ToListAsync();
 
-            ViewBag.GroupedProducts = await _context.Products
-                .Where(p => p.IsAvailable)
-                .GroupBy(p => p.Category)
-                .ToDictionaryAsync(g => g.Key, g => g.ToList());
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                productsQuery = productsQuery
+                    .Where(p => p.Category == category);
+            }
 
-            return View(await products.ToListAsync());
+            ViewBag.Category = category;
+
+            var products = await productsQuery.ToListAsync();
+
+            return View(products);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> SubmitCustomization(
@@ -273,7 +262,10 @@ namespace ReaB_Bakery.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> PlaceCustomOrder(CustomOrder order, IFormFile InspirationPhoto)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PlaceCustomOrder(
+            CustomOrder order,
+            IFormFile InspirationPhoto)
         {
             if (InspirationPhoto != null && InspirationPhoto.Length > 0)
             {

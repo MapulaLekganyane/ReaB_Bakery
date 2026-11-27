@@ -317,7 +317,7 @@ p {
 
 @media only screen and (min-width: 768px) {
     #hero .hero-name {
-        font-size: 12rem;
+        font-size: 7rem;
     }
 
     #hero .hero-subtitle {

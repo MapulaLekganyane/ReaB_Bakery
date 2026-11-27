@@ -1,6 +1,4 @@
-﻿@inject ReaB_Bakery.Models.ShoppingCart Cart
-
-@{
+﻿@{
     Layout = null;
 }
 
@@ -60,25 +58,7 @@
                                 Contact
                             </a>
                         </li>
-@* 
-                        <li>
-                            <a asp-controller="Home"
-                               asp-action="Cart"
-                               class="cart-link">
 
-                                <i class="bi bi-cart3"></i>
-
-                                <span class="cart-text">
-                                    Gallery
-                                </span>
-
-                                <span id="cart-count"
-                                      class="cart-count-badge">
-                                    0
-                                </span>
-
-                            </a>
-                        </li> *@
                     </ul>
 
                 </div>
@@ -91,12 +71,6 @@
     <main class="main-content">
         @RenderBody()
     </main>
-
-
-    <!-- Toast -->
-    <div id="cartToast" class="cart-toast">
-        ✔ Added to cart
-    </div>
 
 
     <!-- Footer -->

@@ -181,7 +181,9 @@ namespace ReaB_Bakery.Data
                     <td style='padding:8px;'>{order.DeliveryDate:dd MMMM yyyy}</td></tr>
                 <tr><td style='padding:8px;font-weight:bold;'>Design Notes:</td>
                     <td style='padding:8px;'>{order.DesignNotes}</td></tr>
-                {(order.InspirationPhotoPath != null ? "<tr><td style='padding:8px;font-weight:bold;'>Photo:</td><td style='padding:8px;'>Uploaded — check admin dashboard</td></tr>" : "")}
+                {(!string.IsNullOrWhiteSpace(order.InspirationPhotoPath)
+    ? "<tr><td style='padding:8px;font-weight:bold;'>Photo:</td><td style='padding:8px;'>Uploaded — check admin dashboard</td></tr>"
+    : "<tr><td style='padding:8px;font-weight:bold;'>Photo:</td><td style='padding:8px;'>Not uploaded</td></tr>")}
             </table>
             <br/>
             <a href='https://wa.me/27760708055' style='background:rgb(235,67,126);color:white;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold;'>
